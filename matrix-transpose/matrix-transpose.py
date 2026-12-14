@@ -7,10 +7,10 @@ def matrix_transpose(A: list) -> np.ndarray:
     # Write code here
     n=len(A)
     m=len(A[0])
-    result=[[0 for _ in range(n)] for _ in range(m)]
+    arr = np.array(A)
+    result = np.empty((m, n), dtype=arr.dtype)
     for i in range(n):
-        for j in range(m):
-            result[j][i]=A[i][j]
-    return np.array(result)
-            
+        result[:, i] = arr[i, :]
+    return result
+                
             
